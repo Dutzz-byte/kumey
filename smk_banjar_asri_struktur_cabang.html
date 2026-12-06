@@ -1,0 +1,1145 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SMK Banjar Asri | Company Profile</title>
+
+<style>
+:root{
+  --navy:#102b46;
+  --gold:#f0a928;
+  --ink:#203044;
+  --cream:#f7f5ef;
+  --white:#fff;
+  --muted:#667386;
+  --shadow:0 14px 35px rgba(16,43,70,.12);
+}
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  scroll-behavior:smooth;
+}
+
+body{
+  font-family:Arial,Helvetica,sans-serif;
+  color:var(--ink);
+  line-height:1.7;
+  background:#fff;
+}
+
+a{text-decoration:none}
+img{max-width:100%;display:block}
+
+header{
+  position:sticky;
+  top:0;
+  z-index:99;
+  background:rgba(16,43,70,.97);
+  padding:13px 6%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+  box-shadow:0 4px 20px #0002;
+}
+
+.logo{
+  font-size:20px;
+  font-weight:800;
+  color:#fff;
+  white-space:nowrap;
+}
+
+.logo span{color:var(--gold)}
+
+nav ul{
+  display:flex;
+  align-items:center;
+  gap:17px;
+  list-style:none;
+}
+
+nav a{
+  font-size:12px;
+  font-weight:700;
+  color:#fff;
+  transition:.25s;
+}
+
+nav a:hover{color:var(--gold)}
+
+.menu-toggle{
+  display:none;
+  color:#fff;
+  font-size:27px;
+  cursor:pointer;
+}
+
+section{
+  padding:88px 7%;
+  scroll-margin-top:72px;
+}
+
+.section-title{
+  text-align:center;
+  color:var(--navy);
+  font-size:clamp(27px,4vw,38px);
+  line-height:1.2;
+  margin-bottom:12px;
+}
+
+.section-subtitle{
+  text-align:center;
+  color:var(--muted);
+  max-width:680px;
+  margin:0 auto 42px;
+}
+
+.section-title:after{
+  content:"";
+  display:block;
+  width:64px;
+  height:4px;
+  border-radius:8px;
+  background:var(--gold);
+  margin:14px auto 0;
+}
+
+/* HERO */
+
+.hero{
+  min-height:88vh;
+  display:grid;
+  place-items:center;
+  text-align:center;
+  color:#fff;
+  padding:80px 7%;
+  background:linear-gradient(110deg,#091c30,#102b46);
+}
+
+.hero-content{max-width:850px}
+
+.eyebrow{
+  display:inline-block;
+  border:1px solid #ffffff80;
+  border-radius:30px;
+  padding:7px 17px;
+  font-size:12px;
+  letter-spacing:2px;
+  margin-bottom:20px;
+}
+
+.hero h1{
+  font-size:clamp(36px,6vw,66px);
+  line-height:1.12;
+  margin-bottom:20px;
+}
+
+.hero h1 span{color:var(--gold)}
+
+.hero p{
+  font-size:clamp(15px,2vw,19px);
+  max-width:700px;
+  margin:0 auto 30px;
+  color:#f1f4f8;
+}
+
+.btn{
+  display:inline-block;
+  background:var(--gold);
+  color:var(--navy);
+  padding:12px 25px;
+  border-radius:30px;
+  font-weight:800;
+  transition:.25s;
+}
+
+.btn:hover{
+  background:#fff;
+  transform:translateY(-3px);
+}
+
+.btn-outline{
+  border:1px solid #fff;
+  color:#fff;
+  background:transparent;
+  margin-left:8px;
+}
+
+/* PROFIL */
+
+.about{background:var(--cream)}
+
+.about-wrap{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:45px;
+  align-items:center;
+  max-width:1150px;
+  margin:auto;
+}
+
+.about-photo{
+  height:390px;
+  width:100%;
+  border-radius:22px;
+  box-shadow:var(--shadow);
+}
+
+.about-text h3{
+  font-size:27px;
+  color:var(--navy);
+  margin-bottom:14px;
+}
+
+.about-text p{margin-bottom:12px}
+
+.tag{
+  display:inline-block;
+  color:#8b5b08;
+  background:#fff0ca;
+  padding:5px 13px;
+  border-radius:20px;
+  font-size:12px;
+  font-weight:700;
+  margin-bottom:13px;
+}
+
+/* PLACEHOLDER FOTO */
+
+.photo-placeholder{
+  background:#e9edf1;
+  border:2px dashed #b8c2cc;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  color:#667386;
+  font-size:12px;
+  font-weight:bold;
+  text-align:center;
+  padding:10px;
+}
+
+/* STRUKTUR ORGANISASI */
+
+.people{background:#fff}
+
+.org-chart{
+  max-width:850px;
+  margin:0 auto;
+  text-align:center;
+}
+
+.org-level{
+  display:flex;
+  justify-content:center;
+  position:relative;
+}
+
+.org-node{
+  width:245px;
+  background:#fff;
+  border:1px solid #e8edf2;
+  border-radius:18px;
+  padding:20px 16px;
+  box-shadow:var(--shadow);
+  position:relative;
+  z-index:1;
+  transition:.3s;
+}
+
+.org-node:hover{transform:translateY(-5px)}
+
+.org-node .photo-placeholder{
+  width:142px;
+  height:142px;
+  border-radius:50%;
+  margin:0 auto 13px;
+  outline:3px solid var(--gold);
+  border:5px solid #fff;
+}
+
+.org-node h3{
+  font-size:16px;
+  color:var(--navy);
+  line-height:1.4;
+  margin-bottom:5px;
+}
+
+.org-node p{
+  font-size:13px;
+  color:var(--muted);
+}
+
+.org-top{padding-bottom:42px}
+
+.org-top:after,
+.org-middle:after{
+  content:"";
+  position:absolute;
+  width:2px;
+  height:42px;
+  background:var(--gold);
+  bottom:0;
+  left:50%;
+}
+
+.org-middle{padding-bottom:42px}
+
+.org-branches{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:34px;
+  max-width:570px;
+  margin:0 auto;
+  position:relative;
+  padding-top:28px;
+}
+
+.org-branches:before{
+  content:"";
+  position:absolute;
+  top:0;
+  left:25%;
+  right:25%;
+  height:2px;
+  background:var(--gold);
+}
+
+.org-branch{
+  position:relative;
+  display:flex;
+  justify-content:center;
+}
+
+.org-branch:before{
+  content:"";
+  position:absolute;
+  top:-28px;
+  left:50%;
+  height:28px;
+  width:2px;
+  background:var(--gold);
+}
+
+.org-branch .org-node{
+  width:100%;
+  max-width:245px;
+}
+
+/* VISI MISI */
+
+.vision{
+  background:var(--navy);
+  color:#fff;
+}
+
+.vision .section-title{color:#fff}
+.vision .section-subtitle{color:#e0e8f0}
+
+.vision-grid{
+  display:grid;
+  grid-template-columns:1fr 1.3fr;
+  gap:22px;
+  max-width:1100px;
+  margin:auto;
+}
+
+.vision-box,
+.mission-box{
+  padding:30px;
+  border-radius:18px;
+  background:#ffffff12;
+  border:1px solid #ffffff30;
+}
+
+.vision-box h3,
+.mission-box h3{
+  color:var(--gold);
+  font-size:23px;
+  margin-bottom:12px;
+}
+
+.mission-box ol{padding-left:20px}
+.mission-box li{margin-bottom:9px}
+
+/* JURUSAN */
+
+.programs{background:var(--cream)}
+
+.card-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:24px;
+  max-width:1150px;
+  margin:auto;
+}
+
+.info-card{
+  background:#fff;
+  border-radius:18px;
+  overflow:hidden;
+  box-shadow:var(--shadow);
+  transition:.3s;
+}
+
+.info-card:hover{transform:translateY(-6px)}
+
+.card-photo{
+  width:100%;
+  height:220px;
+}
+
+.info-content{padding:23px}
+
+.info-content h3{
+  color:var(--navy);
+  font-size:19px;
+  margin-bottom:8px;
+}
+
+/* VIDEO */
+
+.activity{background:#fff}
+
+.video-wrap{
+  max-width:900px;
+  margin:auto;
+  background:#fff;
+  padding:14px;
+  border-radius:20px;
+  box-shadow:var(--shadow);
+}
+
+.video-placeholder{
+  width:100%;
+  min-height:350px;
+  background:#e9edf1;
+  border:2px dashed #b8c2cc;
+  border-radius:13px;
+  display:grid;
+  place-items:center;
+  color:#667386;
+  text-align:center;
+  padding:20px;
+}
+
+/* PRESTASI */
+
+.achievements{
+  background:var(--navy);
+}
+
+.achievements .section-title{color:#fff}
+.achievements .section-subtitle{color:#e0e8f0}
+.achievements .info-content{text-align:center}
+
+/* KARAKTER */
+
+.character{background:var(--cream)}
+
+.character .card-grid{
+  grid-template-columns:repeat(2,1fr);
+}
+
+/* FASILITAS */
+
+.facilities{background:#fff}
+
+.facility-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:18px;
+  max-width:1100px;
+  margin:auto;
+}
+
+.facility{
+  background:#fff;
+  border:1px solid #e9edf1;
+  border-radius:15px;
+  padding:25px;
+  text-align:center;
+  box-shadow:var(--shadow);
+}
+
+.facility .symbol{
+  font-size:30px;
+  margin-bottom:8px;
+}
+
+.facility h3{
+  color:var(--navy);
+  font-size:17px;
+}
+
+/* GALERI */
+
+.gallery{background:var(--cream)}
+
+.gallery-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:14px;
+  max-width:1150px;
+  margin:auto;
+}
+
+.gallery-photo{
+  width:100%;
+  height:210px;
+  border-radius:13px;
+}
+
+/* KONTAK */
+
+.contact{
+  background:var(--navy);
+  color:#fff;
+}
+
+.contact .section-title{color:#fff}
+.contact .section-subtitle{color:#e0e8f0}
+
+.contact-box{
+  max-width:760px;
+  margin:auto;
+  padding:30px;
+  background:#ffffff12;
+  border:1px solid #ffffff35;
+  border-radius:18px;
+}
+
+.contact-box p{margin:10px 0}
+.contact-box strong{color:var(--gold)}
+
+footer{
+  background:#091d30;
+  color:#dce4ec;
+  text-align:center;
+  padding:25px 6%;
+  font-size:13px;
+}
+
+/* ANIMASI */
+
+.reveal{
+  opacity:0;
+  transform:translateY(24px);
+  transition:.7s;
+}
+
+.reveal.show{
+  opacity:1;
+  transform:none;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:1050px){
+  nav ul{gap:10px}
+  nav a{font-size:11px}
+  .org-node{width:220px}
+  .org-node .photo-placeholder{
+    width:125px;
+    height:125px;
+  }
+  .org-branches{gap:18px}
+}
+
+@media(max-width:850px){
+  .menu-toggle{display:block}
+
+  nav ul{
+    display:none;
+    position:absolute;
+    top:62px;
+    left:0;
+    width:100%;
+    background:var(--navy);
+    padding:18px 6%;
+    flex-direction:column;
+    align-items:flex-start;
+    max-height:75vh;
+    overflow:auto;
+  }
+
+  nav ul.open{display:flex}
+  nav a{font-size:14px}
+
+  .about-wrap,
+  .vision-grid{
+    grid-template-columns:1fr;
+  }
+
+  .card-grid{grid-template-columns:1fr 1fr}
+}
+
+@media(max-width:560px){
+  section{padding:65px 6%}
+
+  .card-grid,
+  .character .card-grid,
+  .facility-grid{
+    grid-template-columns:1fr;
+  }
+
+  .gallery-grid{grid-template-columns:1fr 1fr}
+
+  .gallery-photo{height:155px}
+
+  .org-node{padding:16px 10px}
+
+  .org-node .photo-placeholder{
+    width:105px;
+    height:105px;
+  }
+
+  .org-node h3{font-size:14px}
+
+  .org-branches{
+    gap:12px;
+    max-width:100%;
+  }
+
+  .org-branch .org-node{max-width:none}
+
+  .about-photo{height:260px}
+
+  .btn-outline{margin:10px 0 0}
+
+  .video-placeholder{min-height:220px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <a class="logo" href="#beranda">SMK <span>BANJAR ASRI</span></a>
+
+  <nav>
+    <ul id="nav-menu">
+      <li><a href="#beranda">Beranda</a></li>
+      <li><a href="#profil">Profil</a></li>
+      <li><a href="#struktur">Struktur</a></li>
+      <li><a href="#visi-misi">Visi Misi</a></li>
+      <li><a href="#jurusan">Jurusan</a></li>
+      <li><a href="#kegiatan">Kegiatan</a></li>
+      <li><a href="#prestasi">Prestasi</a></li>
+      <li><a href="#karakter">Karakter</a></li>
+      <li><a href="#fasilitas">Fasilitas</a></li>
+      <li><a href="#galeri">Galeri</a></li>
+      <li><a href="#kontak">Kontak</a></li>
+    </ul>
+  </nav>
+
+  <div class="menu-toggle" onclick="toggleMenu()">☰</div>
+</header>
+
+<!-- BERANDA -->
+
+<section class="hero" id="beranda">
+  <div class="hero-content">
+    <div class="eyebrow">COMPANY PROFILE · SMK</div>
+
+    <h1>SELAMAT DATANG DI <span>SMK BANJAR ASRI</span></h1>
+
+    <p>
+      Mewujudkan generasi yang BAROKAH, kompeten,
+      kreatif, berkarakter, dan siap menghadapi masa depan.
+    </p>
+
+    <a class="btn" href="#profil">Jelajahi Sekolah</a>
+    <a class="btn btn-outline" href="#kegiatan">Lihat Kegiatan</a>
+  </div>
+</section>
+
+<!-- PROFIL -->
+
+<section class="about reveal" id="profil">
+  <h2 class="section-title">Tentang Sekolah</h2>
+  <p class="section-subtitle">
+    Mengenal lebih dekat SMK Banjar Asri Cimaung.
+  </p>
+
+  <div class="about-wrap">
+
+    <div class="photo-placeholder about-photo">
+      FOTO LINGKUNGAN SEKOLAH
+    </div>
+
+    <div class="about-text">
+      <span class="tag">YAYASAN TRI KARYA PEMBANGUNAN</span>
+
+      <h3>SMK Banjar Asri Cimaung</h3>
+
+      <p>
+        SMK Banjar Asri merupakan sekolah menengah kejuruan
+        yang berada di Kecamatan Cimaung, Kabupaten Bandung,
+        Jawa Barat.
+      </p>
+
+      <p>
+        Melalui pembelajaran berbasis kompetensi, sekolah
+        berupaya mengembangkan keterampilan, pengetahuan,
+        kedisiplinan, kreativitas, dan sikap profesional
+        peserta didik.
+      </p>
+
+      <p>
+        SMK Banjar Asri memiliki tiga program keahlian,
+        yaitu Teknik Komputer dan Jaringan (TKJ),
+        Teknik Kendaraan Ringan (TKR), dan Teknik Audio Video (TAV).
+      </p>
+    </div>
+
+  </div>
+</section>
+
+<!-- STRUKTUR -->
+
+<section class="people reveal" id="struktur">
+
+  <h2 class="section-title">Struktur Pimpinan & Organisasi</h2>
+
+  <p class="section-subtitle">
+    Susunan pimpinan sekolah dan organisasi siswa.
+  </p>
+
+  <div class="org-chart">
+
+    <!-- KEPALA SEKOLAH -->
+
+    <div class="org-level org-top">
+      <article class="org-node">
+        <div class="photo-placeholder">
+          FOTO KEPALA SEKOLAH
+        </div>
+
+        <h3>Hendri Purnama, S. Pd. I</h3>
+        <p>Kepala Sekolah</p>
+      </article>
+    </div>
+
+    <!-- KETUA OSIS -->
+
+    <div class="org-level org-middle">
+      <article class="org-node">
+        <div class="photo-placeholder">
+          FOTO KETUA OSIS
+        </div>
+
+        <h3>Tarisa Puspita Maharani</h3>
+        <p>Ketua OSIS</p>
+      </article>
+    </div>
+
+    <!-- WAKIL OSIS -->
+
+    <div class="org-branches">
+
+      <div class="org-branch">
+        <article class="org-node">
+          <div class="photo-placeholder">
+            FOTO WAKIL OSIS 1
+          </div>
+
+          <h3>Rifqi Khairul Azzam</h3>
+          <p>Wakil Ketua OSIS 1</p>
+        </article>
+      </div>
+
+      <div class="org-branch">
+        <article class="org-node">
+          <div class="photo-placeholder">
+            FOTO WAKIL OSIS 2
+          </div>
+
+          <h3>Salsabila Tarida</h3>
+          <p>Wakil Ketua OSIS 2</p>
+        </article>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- VISI MISI -->
+
+<section class="vision reveal" id="visi-misi">
+
+  <h2 class="section-title">Visi & Misi</h2>
+
+  <p class="section-subtitle">
+    Landasan dalam membentuk peserta didik yang unggul dan berkarakter.
+  </p>
+
+  <div class="vision-grid">
+
+    <div class="vision-box">
+      <h3>Visi</h3>
+
+      <p>
+        Terwujudnya SMK Banjar Asri yang
+        <b>BAROKAH</b> (Bahagia, Religius, Optimis,
+        Kreatif, Aktif, dan Handal).
+      </p>
+    </div>
+
+    <div class="mission-box">
+      <h3>Misi</h3>
+
+      <ol>
+        <li>Meningkatkan keimanan dan ketakwaan kepada Tuhan Yang Maha Esa.</li>
+        <li>Menyelenggarakan pendidikan yang berkualitas dan berkarakter.</li>
+        <li>Mengembangkan keterampilan peserta didik sesuai kompetensi keahlian.</li>
+        <li>Membentuk peserta didik yang disiplin, kreatif, dan bertanggung jawab.</li>
+        <li>Mempersiapkan lulusan agar mampu bersaing di dunia kerja.</li>
+      </ol>
+    </div>
+
+  </div>
+</section>
+
+<!-- JURUSAN -->
+
+<section class="programs reveal" id="jurusan">
+
+  <h2 class="section-title">Program Keahlian</h2>
+
+  <p class="section-subtitle">
+    Belajar, berlatih, dan mengembangkan keterampilan sesuai bidang keahlian.
+  </p>
+
+  <div class="card-grid">
+
+    <article class="info-card">
+      <div class="photo-placeholder card-photo">
+        FOTO JURUSAN TKJ
+      </div>
+
+      <div class="info-content">
+        <h3>Teknik Komputer dan Jaringan (TKJ)</h3>
+        <p>
+          Mempelajari komputer, jaringan, konfigurasi perangkat
+          jaringan, sistem operasi, dan teknologi informasi.
+        </p>
+      </div>
+    </article>
+
+    <article class="info-card">
+      <div class="photo-placeholder card-photo">
+        FOTO JURUSAN TKR
+      </div>
+
+      <div class="info-content">
+        <h3>Teknik Kendaraan Ringan (TKR)</h3>
+        <p>
+          Mempelajari perawatan, perbaikan, dan sistem kerja
+          kendaraan ringan.
+        </p>
+      </div>
+    </article>
+
+    <article class="info-card">
+      <div class="photo-placeholder card-photo">
+        FOTO JURUSAN TAV
+      </div>
+
+      <div class="info-content">
+        <h3>Teknik Audio Video (TAV)</h3>
+        <p>
+          Mempelajari elektronika, perangkat audio video,
+          serta perakitan dan perbaikan perangkat elektronik.
+        </p>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<!-- KEGIATAN -->
+
+<section class="activity reveal" id="kegiatan">
+
+  <h2 class="section-title">Video Kegiatan Sekolah</h2>
+
+  <p class="section-subtitle">
+    Dokumentasi aktivitas, pembelajaran, dan kebersamaan warga sekolah.
+  </p>
+
+  <div class="video-wrap">
+
+    <div class="video-placeholder">
+      <div>
+        <h3>VIDEO KEGIATAN SEKOLAH</h3>
+        <p>Tempat untuk memasukkan video MP4 nanti.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- PRESTASI -->
+
+<section class="achievements reveal" id="prestasi">
+
+  <h2 class="section-title">Siswa Berprestasi</h2>
+
+  <p class="section-subtitle">
+    Apresiasi untuk semangat, usaha, dan pencapaian peserta didik.
+  </p>
+
+  <div class="card-grid">
+
+    <article class="info-card">
+      <div class="photo-placeholder card-photo">
+        FOTO TIM SEPAKBOLA
+      </div>
+
+      <div class="info-content">
+        <h3>Tim Sepakbola SMK BA</h3>
+        <p>Juara 3 SSC CUP MAJALAYA 2025</p>
+      </div>
+    </article>
+
+    <article class="info-card">
+      <div class="photo-placeholder card-photo">
+        FOTO TARISA PUSPITA
+      </div>
+
+      <div class="info-content">
+        <h3>Tarisa Puspita</h3>
+        <p>
+          Juara 2 Counting Mathematics Cocomatch 2026 FMIPA UNIBBA
+        </p>
+      </div>
+    </article>
+
+    <article class="info-card">
+      <div class="photo-placeholder card-photo">
+        FOTO SAFARA IRAWAN
+      </div>
+
+      <div class="info-content">
+        <h3>Safara Irawan</h3>
+        <p>
+          Juara 1 Krikago Seleksi Krikago Pengcab POKI
+        </p>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<!-- KARAKTER -->
+
+<section class="character reveal" id="karakter">
+
+  <h2 class="section-title">Pendidikan Karakter</h2>
+
+  <p class="section-subtitle">
+    Membangun kebiasaan baik melalui kegiatan positif di lingkungan sekolah.
+  </p>
+
+  <div class="card-grid">
+
+    <article class="info-card">
+      <div class="photo-placeholder card-photo">
+        FOTO HALAQAH AL-QUR'AN
+      </div>
+
+      <div class="info-content">
+        <h3>Halaqah Al-Qur'an</h3>
+        <p>
+          Kegiatan untuk meningkatkan keimanan melalui membaca
+          dan mempelajari Al-Qur'an.
+        </p>
+      </div>
+    </article>
+
+    <article class="info-card">
+      <div class="photo-placeholder card-photo">
+        FOTO DOA PAGI
+      </div>
+
+      <div class="info-content">
+        <h3>Doa dan Pembiasaan Pagi</h3>
+        <p>
+          Membentuk sikap disiplin, tanggung jawab,
+          dan kebiasaan positif sebelum belajar.
+        </p>
+      </div>
+    </article>
+
+    <article class="info-card">
+      <div class="photo-placeholder card-photo">
+        FOTO UPACARA
+      </div>
+
+      <div class="info-content">
+        <h3>Upacara Bendera</h3>
+        <p>
+          Menumbuhkan nasionalisme, kedisiplinan,
+          dan cinta tanah air.
+        </p>
+      </div>
+    </article>
+
+    <article class="info-card">
+      <div class="photo-placeholder card-photo">
+        FOTO LITERASI
+      </div>
+
+      <div class="info-content">
+        <h3>Literasi</h3>
+        <p>Meningkatkan minat baca siswa dan siswi.</p>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<!-- FASILITAS -->
+
+<section class="facilities reveal" id="fasilitas">
+
+  <h2 class="section-title">Fasilitas Sekolah</h2>
+
+  <p class="section-subtitle">
+    Sarana pendukung proses belajar dan praktik peserta didik.
+  </p>
+
+  <div class="facility-grid">
+
+    <div class="facility">
+      <div class="symbol">💻</div>
+      <h3>Laboratorium Komputer</h3>
+      <p>Praktik komputer dan jaringan.</p>
+    </div>
+
+    <div class="facility">
+      <div class="symbol">🔧</div>
+      <h3>Bengkel Praktik</h3>
+      <p>Praktik perawatan kendaraan.</p>
+    </div>
+
+    <div class="facility">
+      <div class="symbol">🔊</div>
+      <h3>Ruang Praktik TAV</h3>
+      <p>Praktik elektronika dan audio video.</p>
+    </div>
+
+    <div class="facility">
+      <div class="symbol">📚</div>
+      <h3>Ruang Kelas</h3>
+      <p>Tempat kegiatan belajar mengajar.</p>
+    </div>
+
+    <div class="facility">
+      <div class="symbol">🕌</div>
+      <h3>Tempat Ibadah</h3>
+      <p>Sarana kegiatan keagamaan.</p>
+    </div>
+
+    <div class="facility">
+      <div class="symbol">⚽</div>
+      <h3>Area Kegiatan</h3>
+      <p>Ruang untuk aktivitas siswa.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- GALERI -->
+
+<section class="gallery reveal" id="galeri">
+
+  <h2 class="section-title">Galeri Sekolah</h2>
+
+  <p class="section-subtitle">
+    Potret kegiatan dan kebersamaan keluarga besar SMK Banjar Asri.
+  </p>
+
+  <div class="gallery-grid">
+
+    <div class="photo-placeholder gallery-photo">FOTO GALERI 1</div>
+    <div class="photo-placeholder gallery-photo">FOTO GALERI 2</div>
+    <div class="photo-placeholder gallery-photo">FOTO GALERI 3</div>
+    <div class="photo-placeholder gallery-photo">FOTO GALERI 4</div>
+    <div class="photo-placeholder gallery-photo">FOTO GALERI 5</div>
+    <div class="photo-placeholder gallery-photo">FOTO GALERI 6</div>
+    <div class="photo-placeholder gallery-photo">FOTO GALERI 7</div>
+    <div class="photo-placeholder gallery-photo">FOTO GALERI 8</div>
+
+  </div>
+</section>
+
+<!-- KONTAK -->
+
+<section class="contact reveal" id="kontak">
+
+  <h2 class="section-title">Hubungi Kami</h2>
+
+  <p class="section-subtitle">
+    Informasi dan pertanyaan mengenai SMK Banjar Asri.
+  </p>
+
+  <div class="contact-box">
+
+    <p><strong>Nama Sekolah:</strong> SMK Banjar Asri</p>
+
+    <p><strong>Yayasan:</strong> Yayasan Tri Karya Pembangunan</p>
+
+    <p><strong>Alamat:</strong> Kecamatan Cimaung, Kabupaten Bandung, Jawa Barat</p>
+
+    <p><strong>Program Keahlian:</strong> TKJ, TKR, dan TAV</p>
+
+    <p><strong>Email:</strong> @smkbanjarasri</p>
+
+  </div>
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+  <p>© 2026 <b>SMK Banjar Asri</b> · Company Profile</p>
+
+  <p>
+    BAROKAH — Bahagia, Religius, Optimis,
+    Kreatif, Aktif, dan Handal.
+  </p>
+</footer>
+
+<script>
+function toggleMenu(){
+  document.getElementById('nav-menu').classList.toggle('open');
+}
+
+document.querySelectorAll('#nav-menu a').forEach(link=>{
+  link.addEventListener('click',()=>{
+    document.getElementById('nav-menu').classList.remove('open');
+  });
+});
+
+const observer=new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){
+      entry.target.classList.add('show');
+      observer.unobserve(entry.target);
+    }
+  });
+},{threshold:.12});
+
+document.querySelectorAll('.reveal').forEach(section=>{
+  observer.observe(section);
+});
+</script>
+
+</body>
+</html>
+```
